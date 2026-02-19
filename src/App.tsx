@@ -1,23 +1,76 @@
-import {useEffect, useState} from 'react'
-// import reactLogo from './assets/react.svg'
-// import viteLogo from '/vite.svg'
-import './App.css'
+import Checkboxes from './Checkboxes';
+import type { CheckboxData } from './types/types.ts'
 
-function App() {
-   const [count, setCount] = useState(0)
-
-   // const fetchData = () => {console.log('fetch')}
-
-   useEffect(() => {
-   //    fetchData()
-   }, [])
+export default function App() {
+   const checkboxesData = [
+      {
+         id: 1,
+         name: 'Electronics',
+         checked: false,
+         children: [
+            {
+               id: 2,
+               name: 'Mobile phones',
+               checked: false,
+               children: [
+                  {
+                     id: 3,
+                     name: 'iPhone',
+                     checked: true,
+                  },
+                  {
+                     id: 4,
+                     name: 'Android',
+                     checked: false,
+                  },
+               ],
+            },
+            {
+               id: 5,
+               name: 'Laptops',
+               checked: false,
+               children: [
+                  {
+                     id: 6,
+                     name: 'MacBook',
+                     checked: false,
+                  },
+                  {
+                     id: 7,
+                     name: 'Surface Pro',
+                     checked: false,
+                  },
+               ],
+            },
+         ],
+      },
+      {
+         id: 8,
+         name: 'Books',
+         checked: false,
+         children: [
+            {
+               id: 9,
+               name: 'Fiction',
+               checked: false,
+            },
+            {
+               id: 10,
+               name: 'Non-fiction',
+               checked: false,
+            },
+         ],
+      },
+      {
+         id: 11,
+         name: 'Toys',
+         checked: false,
+      },
+   ] as CheckboxData[];
 
    return (
-      <button onClick={() => setCount(count + 1)}>
-         Click
-         {count}
-      </button>
-   )
+      <div>
+         <Checkboxes defaultCheckboxData={checkboxesData} />
+      </div>
+   );
 }
-
-export default App

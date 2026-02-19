@@ -71,3 +71,11 @@ export default defineConfig([
   },
 ])
 ```
+
+
+# Todos
+
+
+- Router to list all pages
+- web worker demo
+- `Promise.all / Promise.allSettled`
